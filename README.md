@@ -1,120 +1,120 @@
 # PersianCodex
 
-Fix mixed Arabic/English text in Codex Desktop while keeping code left-to-right.
+اصلاح متن ترکیبی فارسی/عربی و انگلیسی در Codex Desktop، بدون به‌هم‌ریختن جهت کد (که همیشه چپ‌به‌راست می‌ماند).
 
-## Quick Start
+## شروع سریع
 
-**Download, extract, and double-click `Run-CodexRTL.cmd`.**
+**دانلود کنید، از حالت فشرده خارج کنید و روی `Run-CodexRTL.cmd` دوبار کلیک کنید.**
 
-1. Download [`persian-codex-v0.1.4.zip`](https://github.com/PouryaRajaei/PersianCodex/releases/latest).
-2. Extract the ZIP.
-3. Save any unfinished input in Codex.
-4. Double-click `Run-CodexRTL.cmd`.
+1. فایل [`persian-codex-v0.1.4.zip`](https://github.com/PouryaRajaei/PersianCodex/releases/latest) را دانلود کنید.
+2. فایل ZIP را استخراج کنید.
+3. هر متنی که در Codex هنوز ارسال نکرده‌اید را ذخیره کنید.
+4. روی `Run-CodexRTL.cmd` دوبار کلیک کنید.
 
-Codex may remain active after its window is closed. The launcher safely closes any running Codex processes, starts a fresh RTL-enabled session, and applies the fix automatically.
+ممکن است Codex بعد از بسته شدن پنجره‌اش هنوز در پس‌زمینه فعال بماند. لانچر به‌صورت امن هر پردازش در حال اجرای Codex را می‌بندد، یک نشست تازه با قابلیت RTL راه‌اندازی می‌کند و اصلاح را به‌طور خودکار اعمال می‌کند.
 
-Requirements: Windows, Node.js 20+, and Codex Desktop.
+پیش‌نیازها: ویندوز، Node.js نسخه ۲۰ به بالا، و Codex Desktop.
 
-## What It Fixes
+## چه چیزی را اصلاح می‌کند
 
-- Arabic paragraphs align right.
-- Mixed Arabic and English render in the correct order.
-- English runs and sentence-ending punctuation keep their natural position inside RTL text.
-- Arabic Markdown inside fenced blocks aligns right without changing programming code direction.
-- Code blocks, terminals, file paths, and inline code remain LTR.
-- English-heavy messages keep their normal direction.
+- پاراگراف‌های عربی/فارسی راست‌چین می‌شوند.
+- متن ترکیبی عربی/فارسی و انگلیسی با ترتیب صحیح نمایش داده می‌شود.
+- بخش‌های انگلیسی و علائم نگارشی پایان جمله، جایگاه طبیعی خود را درون متن راست‌به‌چپ حفظ می‌کنند.
+- Markdown عربی/فارسی داخل بلوک‌های کد (fenced blocks) راست‌چین می‌شود، بدون اینکه جهت کد برنامه‌نویسی تغییر کند.
+- بلوک‌های کد، ترمینال‌ها، مسیر فایل‌ها و کد درون‌خطی همچنان چپ‌به‌راست (LTR) باقی می‌مانند.
+- پیام‌هایی که عمدتاً انگلیسی هستند جهت عادی خود را حفظ می‌کنند.
 
-## What the Launcher Does
+## لانچر چه کاری انجام می‌دهد
 
-- closes running or background Codex processes
-- checks that Node.js and npm are installed
-- runs `npm ci --ignore-scripts` on the first launch
-- starts Codex with a DevTools port bound only to `127.0.0.1`
-- injects the local RTL rendering fix
-- checks GitHub Releases at most once every 24 hours and prints a link when an update is available
+- پردازش‌های در حال اجرا یا پس‌زمینه‌ی Codex را می‌بندد
+- بررسی می‌کند که Node.js و npm نصب باشند
+- در اولین اجرا دستور `npm ci --ignore-scripts` را اجرا می‌کند
+- Codex را با یک پورت DevTools که فقط به `127.0.0.1` محدود است راه‌اندازی می‌کند
+- اصلاح رندر RTL را به‌صورت محلی تزریق می‌کند
+- حداکثر هر ۲۴ ساعت یک‌بار GitHub Releases را بررسی می‌کند و در صورت وجود نسخه‌ی جدید، لینک آن را چاپ می‌کند
 
-It does not download updates automatically or change your messages, account data, or Codex installation files.
+این ابزار به‌صورت خودکار به‌روزرسانی دانلود نمی‌کند و پیام‌ها، داده‌های حساب کاربری یا فایل‌های نصب Codex شما را تغییر نمی‌دهد.
 
-## Manual Start
+## اجرای دستی
 
-For users who prefer not to run the CMD launcher, install dependencies from PowerShell:
+برای کاربرانی که ترجیح می‌دهند لانچر CMD را اجرا نکنند، وابستگی‌ها را از طریق PowerShell نصب کنید:
 
 ```powershell
 npm ci --ignore-scripts
 ```
 
-Close Codex Desktop completely, then start it with the local debugging port:
+Codex Desktop را کاملاً ببندید، سپس آن را با پورت دیباگ محلی راه‌اندازی کنید:
 
 ```powershell
 .\desktop\Launch-CodexRTL.ps1
 ```
 
-In another terminal, inject the RTL fix:
+در یک ترمینال دیگر، اصلاح RTL را تزریق کنید:
 
 ```powershell
 npm run inject
 ```
 
-If the injector cannot find Codex, keep a conversation open and run `npm run inject` again.
+اگر تزریق‌کننده نتوانست Codex را پیدا کند، یک گفتگو را باز نگه دارید و دوباره `npm run inject` را اجرا کنید.
 
-## Security
+## امنیت
 
-The launcher uses Chromium DevTools on localhost only:
+لانچر فقط از DevTools کروم روی localhost استفاده می‌کند:
 
 ```text
 127.0.0.1:9223
 ```
 
-Do not expose this port through a tunnel, proxy, firewall rule, or shared machine. The injector refuses non-local DevTools targets.
+این پورت را از طریق تونل، پراکسی، قانون فایروال یا سیستم مشترک در معرض دید قرار ندهید. تزریق‌کننده هر هدف DevTools غیرمحلی را رد می‌کند.
 
-This is a community workaround because Codex Desktop does not currently expose a documented plugin API for changing its CSS. Read [`SECURITY.md`](SECURITY.md) and [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) for the threat model and audit notes.
+این یک راه‌حل مبتنی بر جامعه است، چون Codex Desktop در حال حاضر API مستندی برای افزونه‌ها جهت تغییر CSS ارائه نمی‌دهد. برای مدل تهدید و یادداشت‌های ممیزی، [`SECURITY.md`](SECURITY.md) و [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) را بخوانید.
 
-## Browser Extension
+## افزونه‌ی مرورگر
 
-1. Open `chrome://extensions`.
-2. Enable Developer mode.
-3. Click Load unpacked.
-4. Select the `extension` folder.
+1. آدرس `chrome://extensions` را باز کنید.
+2. حالت Developer mode را فعال کنید.
+3. روی Load unpacked کلیک کنید.
+4. پوشه‌ی `extension` را انتخاب کنید.
 
-The extension applies the same rendering fix to `chatgpt.com`. Codex Desktop is the toolkit's primary target.
+این افزونه همان اصلاح رندر را روی `chatgpt.com` هم اعمال می‌کند. هدف اصلی این ابزار، Codex Desktop است.
 
-## Limitations
+## محدودیت‌ها
 
-- Desktop injection lasts for the current renderer session. If Codex reloads, run `npm run inject` again.
-- The desktop launcher depends on Codex accepting Chromium flags. If a future Codex build blocks that, use the browser extension path until a better app-level hook exists.
-- CSS selectors are intentionally broad because Codex UI class names can change.
+- تزریق در نسخه‌ی دسکتاپ فقط برای نشست فعلی renderer پایدار است. اگر Codex دوباره بارگذاری شود، دوباره `npm run inject` را اجرا کنید.
+- لانچر دسکتاپ به پذیرفتن فلگ‌های Chromium توسط Codex وابسته است. اگر نسخه‌ی آینده‌ی Codex این را مسدود کند، تا زمانی که راه بهتری در سطح اپلیکیشن پیدا شود، از مسیر افزونه‌ی مرورگر استفاده کنید.
+- سلکتورهای CSS عمداً گسترده تعریف شده‌اند، چون نام کلاس‌های رابط کاربری Codex ممکن است تغییر کند.
 
-## Development
+## توسعه
 
-After editing files in `src/`, sync the browser extension copy:
+بعد از ویرایش فایل‌های داخل `src/`، نسخه‌ی افزونه‌ی مرورگر را همگام‌سازی کنید:
 
 ```powershell
 npm run build:extension
 ```
 
-Before opening a PR or release:
+قبل از باز کردن یک PR یا انتشار نسخه‌ی جدید:
 
 ```powershell
 npm run check
 ```
 
-Security review artifacts:
+فایل‌های مربوط به بازبینی امنیتی:
 
-- `SECURITY.md`: safe usage and reporting policy.
-- `SECURITY_AUDIT.md`: audit report for the current codebase.
-- `docs/security-checklist.md`: release checklist.
+- `SECURITY.md`: نحوه‌ی استفاده‌ی امن و سیاست گزارش‌دهی.
+- `SECURITY_AUDIT.md`: گزارش ممیزی کد فعلی.
+- `docs/security-checklist.md`: چک‌لیست انتشار نسخه.
 
-## Project Layout
+## ساختار پروژه
 
-- `src/`: shared RTL JavaScript and CSS.
-- `desktop/`: Codex Desktop launcher and injector.
-- `extension/`: unpacked Chrome/Edge extension.
-- `scripts/`: sync and validation helpers.
-- `docs/architecture.md`: implementation details.
-- `docs/security-checklist.md`: release safety checklist.
-- `SECURITY.md`: threat model and safe usage.
-- `SECURITY_AUDIT.md`: security audit report.
+- `src/`: کد جاوااسکریپت و CSS مشترک RTL.
+- `desktop/`: لانچر و تزریق‌کننده‌ی Codex Desktop.
+- `extension/`: افزونه‌ی باز‌نشده‌ی کروم/اج.
+- `scripts/`: ابزارهای همگام‌سازی و اعتبارسنجی.
+- `docs/architecture.md`: جزئیات پیاده‌سازی.
+- `docs/security-checklist.md`: چک‌لیست ایمنی انتشار.
+- `SECURITY.md`: مدل تهدید و نحوه‌ی استفاده‌ی امن.
+- `SECURITY_AUDIT.md`: گزارش ممیزی امنیتی.
 
-## License
+## مجوز
 
 MIT
